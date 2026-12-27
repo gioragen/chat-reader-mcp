@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+
+# Never commit real chats, databases or tokens
+*.zip
+*.db
+*.db-*
+_chat.txt
+WhatsApp Chat*
+config.json
+*.sqlite
+*.sqlite-*
+connections.json
+waiting.txt
