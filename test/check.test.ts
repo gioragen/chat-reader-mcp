@@ -49,7 +49,8 @@ test('a new export gives one notification and a private report that states its a
   assert.match(report, /## Dana: 1 unanswered/);
   assert.match(report, /3 days ago/);
   assert.doesNotMatch(report, /## Avi/);
-  assert.equal(statSync(reportPath(dir)).mode & 0o777, 0o600);
+  // Windows has no such permissions: there the user folder itself keeps others out.
+  if (process.platform !== 'win32') assert.equal(statSync(reportPath(dir)).mode & 0o777, 0o600);
 });
 
 test('only chats exported since the last notification are named, even if Claude imported them first', (t) => {
