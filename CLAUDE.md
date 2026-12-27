@@ -1,4 +1,4 @@
-# whatsapp-reader-mcp
+# chat-reader-mcp
 
 Read-only MCP server over the messages WhatsApp for Mac keeps on the user's Mac, or over chats the user exports by hand (any system). The point of the project is to keep ban risk as low as possible. The repository is public and for everyone: nothing in it may depend on, or name, one person's computer.
 

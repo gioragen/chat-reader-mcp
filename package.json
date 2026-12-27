@@ -1,5 +1,5 @@
 {
-  "name": "whatsapp-reader-mcp",
+  "name": "chat-reader-mcp",
   "version": "0.2.0",
   "private": true,
   "description": "Read-only MCP server that lets AI agents read your own WhatsApp chats on your computer. Never connects to WhatsApp.",
@@ -8,7 +8,7 @@
     "node": ">=22.18"
   },
   "bin": {
-    "whatsapp-reader": "src/cli.ts"
+    "chat-reader": "src/cli.ts"
   },
   "scripts": {
     "setup": "node src/cli.ts setup",

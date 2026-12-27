@@ -122,7 +122,7 @@ export class SignIn implements OAuthServerProvider {
       const client = c as OAuthClientInformationFull;
       const stranger = client.redirect_uris.find((u) => !this.trusted(u));
       if (stranger) {
-        throw new InvalidClientMetadataError(`${new URL(stranger).host} is not in "signInHosts" in the whatsapp-reader settings.`);
+        throw new InvalidClientMetadataError(`${new URL(stranger).host} is not in "signInHosts" in the chat-reader settings.`);
       }
       while (this.waiting.size >= MAX_WAITING) this.waiting.delete(this.waiting.keys().next().value!);
       this.waiting.set(client.client_id, client);

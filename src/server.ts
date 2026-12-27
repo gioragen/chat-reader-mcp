@@ -50,7 +50,7 @@ const until = day.optional().describe('End, inclusive, same format');
 const endOf = (u?: string) => (!u ? undefined : u.length === 10 ? `${u}T23:59:59` : u.length === 16 ? `${u}:59` : u);
 
 export function createServer(store: Store): McpServer {
-  const server = new McpServer({ name: 'whatsapp-reader', version: '0.2.0' }, { instructions: store.mac ? MAC : EXPORTS });
+  const server = new McpServer({ name: 'chat-reader', version: '0.2.0' }, { instructions: store.mac ? MAC : EXPORTS });
   const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
   /** Pick up new messages, run, and turn errors into text Claude can act on. */

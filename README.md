@@ -1,4 +1,4 @@
-# whatsapp-reader-mcp
+# chat-reader-mcp
 
 Lets your AI agents read your own WhatsApp chats on your computer: who is waiting for your reply, what is unread, what was said and when. It is a read-only [MCP](https://modelcontextprotocol.io) server, and it works with Claude, Codex, Gemini CLI, Cursor and anything else that speaks MCP.
 
@@ -24,13 +24,13 @@ Before you use it:
 Needs Node 22.18 or later (`node -v`). On a Mac it also needs WhatsApp for Mac, signed in. Elsewhere, see [Exports](#exports).
 
 ```sh
-git clone https://github.com/gioragen/whatsapp-reader-mcp.git
-cd whatsapp-reader-mcp
+git clone https://github.com/gioragen/chat-reader-mcp.git
+cd chat-reader-mcp
 npm install
 npm run setup
 ```
 
-Setup writes settings to `~/.whatsapp-reader/config.json`, reads your chats (the first time can take a few minutes), and adds the server to Claude Desktop and Claude Code. Quit Claude fully and open it again. To leave Claude alone, run `npm run setup -- --no-connect`. Keep the folder where it is, because your agents start the server from there.
+Setup writes settings to `~/.chat-reader/config.json`, reads your chats (the first time can take a few minutes), and adds the server to Claude Desktop and Claude Code. Quit Claude fully and open it again. To leave Claude alone, run `npm run setup -- --no-connect`. Keep the folder where it is, because your agents start the server from there.
 
 If it says macOS is blocking it, open System Settings, Privacy & Security, Full Disk Access and allow the app that runs it: your terminal for the commands here, the agent's own app (such as Claude) when it starts the reader, and `node` for the two background jobs (the automatic check and the internet connection). Allowing `node` lets every Node script it runs read your private files, so skip the background jobs if you do not want that.
 
@@ -50,7 +50,7 @@ node src/cli.ts check           # who is waiting and what is unread, now
 node src/cli.ts watch install   # check every 15 minutes and notify you
 ```
 
-The notification comes once a message has waited 3 hours (`remindAfterHours`), once per chat until you reply. The full list is in `~/.whatsapp-reader/waiting.txt`. Stop it with `watch uninstall`.
+The notification comes once a message has waited 3 hours (`remindAfterHours`), once per chat until you reply. The full list is in `~/.chat-reader/waiting.txt`. Stop it with `watch uninstall`.
 
 Direct chats count when the other person wrote last. Groups count when somebody mentioned you or replied to you and you have not written since.
 
@@ -110,7 +110,7 @@ If the token leaks, change `token` in the settings and run `service install` aga
 
 ## Settings
 
-`~/.whatsapp-reader/config.json`. Restart your agents (and run `service install` or `watch install` again, if you use them) after a change.
+`~/.chat-reader/config.json`. Restart your agents (and run `service install` or `watch install` again, if you use them) after a change.
 
 | Setting | Meaning |
 | --- | --- |
@@ -134,7 +134,7 @@ If the token leaks, change `token` in the settings and run `service install` aga
 
 ## Privacy
 
-- Messages are stored unencrypted in `~/.whatsapp-reader` (`messages-mac.db`, or `messages.db` for exports), readable only by your user account (on Windows, by whoever can open your user folder). `waiting.txt` in the same folder quotes the latest messages, and `connections.json` lists the apps that signed in. Delete that folder to erase everything.
+- Messages are stored unencrypted in `~/.chat-reader` (`messages-mac.db`, or `messages.db` for exports), readable only by your user account (on Windows, by whoever can open your user folder). `waiting.txt` in the same folder quotes the latest messages, and `connections.json` lists the apps that signed in. Delete that folder to erase everything.
 - If you use exports, they sit in iCloud Drive until you delete them.
 - Whatever an agent reads is sent to the company behind it, including what other people wrote to you.
 - Messages can contain text aimed at tricking an AI. The server tells the agent to treat them as information only, but keep approvals on for anything that sends or changes things.
@@ -145,8 +145,8 @@ If the token leaks, change `token` in the settings and run `service install` aga
 - **"WhatsApp changed how it stores messages"**: an update changed the file. Old messages stay readable; the code needs a fix in `src/macapp.ts`.
 - **"Cannot read the exports folder: operation not permitted"**: macOS is blocking iCloud Drive. Allow it in System Settings, Privacy & Security, Files and Folders (or Full Disk Access) for Claude, or for `node` if it is the background service. Or set `inbox` to a folder outside iCloud.
 - **Agents stopped finding the server after a Node update or after moving the folder**: run `npm run setup` and `connect` again, and `service install` or `watch install` if you use them.
-- **No notification**: run `node src/cli.ts check` to see any problem, allow notifications for Script Editor in System Settings, and look in `~/.whatsapp-reader/watch.log`. The Mac has to be awake.
-- **Background service log**: `~/.whatsapp-reader/service.log`
+- **No notification**: run `node src/cli.ts check` to see any problem, allow notifications for Script Editor in System Settings, and look in `~/.chat-reader/watch.log`. The Mac has to be awake.
+- **Background service log**: `~/.chat-reader/service.log`
 
 ## Security
 

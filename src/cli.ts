@@ -12,10 +12,10 @@ import { createServer } from './server.ts';
 import { Store } from './store.ts';
 
 const CLI = resolve(import.meta.dirname, 'cli.ts');
-const LABEL = 'whatsapp-reader-mcp';
+const LABEL = 'chat-reader-mcp';
 const WATCH_LABEL = `${LABEL}.watch`;
 
-const HELP = `whatsapp-reader: read-only access to your WhatsApp chats, from WhatsApp for Mac or from exports
+const HELP = `chat-reader: read-only access to your WhatsApp chats, from WhatsApp for Mac or from exports
 
   setup               Create settings, read your chats, and add it to Claude Desktop and Claude Code
   connect <app>       Add it to one more agent: claude-desktop, claude-code, codex, gemini, cursor or other

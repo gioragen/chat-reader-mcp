@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
-const NAME = 'whatsapp-reader';
+const NAME = 'chat-reader';
 const CLI = resolve(import.meta.dirname, 'cli.ts');
 const COMMAND = [process.execPath, CLI, 'stdio'] as const;
 

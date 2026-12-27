@@ -36,7 +36,7 @@ const Schema = z.strictObject({
 export type Config = z.infer<typeof Schema>;
 
 export function dataDir(): string {
-  return process.env.WHATSAPP_READER_HOME ?? join(homedir(), '.whatsapp-reader');
+  return process.env.CHAT_READER_HOME ?? join(homedir(), '.chat-reader');
 }
 export const configPath = () => join(dataDir(), 'config.json');
 /** Each source has its own database, so switching never mixes them. */

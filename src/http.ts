@@ -29,7 +29,7 @@ export function startHttp(store: Store, token: string, port: number, web?: Web):
     signIn = new SignIn(token, web.signInHosts, web.publicUrl, web.connections);
     resourceMetadataUrl = getOAuthProtectedResourceMetadataUrl(resourceServerUrl);
     app.use(mcpAuthRouter({
-      provider: signIn, issuerUrl, resourceServerUrl, scopesSupported: [SCOPE], resourceName: 'WhatsApp reader',
+      provider: signIn, issuerUrl, resourceServerUrl, scopesSupported: [SCOPE], resourceName: 'Chat reader',
       clientRegistrationOptions: { clientSecretExpirySeconds: 0 },
     }));
   }
