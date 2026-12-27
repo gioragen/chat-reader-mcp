@@ -13,7 +13,9 @@ On Windows and Linux it reads exports only. There is no reader for the messages 
 
 Before you use it:
 
-- This project has nothing to do with WhatsApp or Meta. WhatsApp has not said that reading the file is allowed. Nothing here contacts its servers, but use it at your own risk.
+- This is an unofficial project, not made, endorsed or supported by WhatsApp or Meta. WhatsApp is their trademark, used here only to say what the project reads.
+- Nothing here contacts WhatsApp's servers, but WhatsApp has not said that reading the file is allowed. Its [terms](https://www.whatsapp.com/legal/terms-of-service) restrict reverse engineering and unauthorized access, and let it close accounts. Read them and decide for yourself. Exports use WhatsApp's own button.
+- Read your own chats only, on your own computer. Never use this to read somebody else's.
 - What your agent reads goes to the company that runs its model, including what other people wrote to you.
 - WhatsApp does not document the file. An update can change it, and then the reader says so and needs an update too.
 
@@ -145,6 +147,10 @@ If the token leaks, change `token` in the settings and run `service install` aga
 - **Agents stopped finding the server after a Node update or after moving the folder**: run `npm run setup` and `connect` again, and `service install` or `watch install` if you use them.
 - **No notification**: run `node src/cli.ts check` to see any problem, allow notifications for Script Editor in System Settings, and look in `~/.whatsapp-reader/watch.log`. The Mac has to be awake.
 - **Background service log**: `~/.whatsapp-reader/service.log`
+
+## Security
+
+Please report a security problem privately, under Security, **Report a vulnerability** on GitHub, not in a public issue.
 
 ## Contributing
 
