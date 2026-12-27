@@ -33,6 +33,7 @@ Node runs the TypeScript directly, so there is no build. Only erasable syntax wo
 - `src/check.ts`: who is waiting, as a report and a notification
 - `src/launchd.ts`: macOS background jobs
 - `src/cli.ts`: commands and setup
+- `docs/`: longer instructions for users. Keep them and the README in step with the code
 
 ## Decisions worth knowing
 

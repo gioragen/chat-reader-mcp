@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import type { Message } from './parse.ts';
@@ -18,6 +19,15 @@ ${COMMON}`;
 const MAC = `Read-only access to the user's WhatsApp chats, from the messages WhatsApp for Mac keeps on this computer.
 - It is as current as the Mac app's last sync, which every chat shows. When that is not recent, say so before calling something unanswered, and ask the user to open WhatsApp on the Mac.
 ${COMMON}`;
+
+const icon = readFileSync(new URL('../assets/icon.svg', import.meta.url)).toString('base64');
+const INFO = {
+  name: 'chat-reader',
+  title: 'Chat reader',
+  version: '0.2.0',
+  websiteUrl: 'https://github.com/gioragen/chat-reader-mcp',
+  icons: [{ src: `data:image/svg+xml;base64,${icon}`, mimeType: 'image/svg+xml', sizes: ['any'] }],
+};
 
 export const when = (ts: string) => ts.slice(0, 16).replace('T', ' ');
 
@@ -50,7 +60,7 @@ const until = day.optional().describe('End, inclusive, same format');
 const endOf = (u?: string) => (!u ? undefined : u.length === 10 ? `${u}T23:59:59` : u.length === 16 ? `${u}:59` : u);
 
 export function createServer(store: Store): McpServer {
-  const server = new McpServer({ name: 'chat-reader', version: '0.2.0' }, { instructions: store.mac ? MAC : EXPORTS });
+  const server = new McpServer(INFO, { instructions: store.mac ? MAC : EXPORTS });
   const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
   /** Pick up new messages, run, and turn errors into text Claude can act on. */

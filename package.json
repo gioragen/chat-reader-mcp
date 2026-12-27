@@ -36,5 +36,11 @@
     "ai-agents",
     "claude",
     "read-only"
-  ]
+  ],
+  "homepage": "https://github.com/gioragen/chat-reader-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gioragen/chat-reader-mcp.git"
+  },
+  "bugs": "https://github.com/gioragen/chat-reader-mcp/issues"
 }

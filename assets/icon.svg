@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Chat reader">
+  <rect width="128" height="128" rx="28" fill="#2B2A5C"/>
+  <path d="M36 28h56a12 12 0 0 1 12 12v38a12 12 0 0 1-12 12H62L42 106V90h-6a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12Z" fill="#FBF7EF"/>
+  <path d="M39 44h50" stroke="#B9B6D3" stroke-width="7" stroke-linecap="round"/>
+  <path d="M39 59h36" stroke="#F2A541" stroke-width="11" stroke-linecap="round"/>
+  <path d="M39 74h44" stroke="#B9B6D3" stroke-width="7" stroke-linecap="round"/>
+</svg>

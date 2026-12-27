@@ -1,0 +1,38 @@
+name: Something does not work
+description: Report a problem with the reader
+body:
+  - type: markdown
+    attributes:
+      value: "**Do not paste real messages, chat names, phone numbers or your token.** Report a security problem privately, under Security."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where do the chats come from?
+      options:
+        - WhatsApp for Mac
+        - Exports
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Your system, Node (`node -v`) and WhatsApp version
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent do you use?
+      placeholder: Claude Desktop, Codex, ...
+  - type: textarea
+    id: error
+    attributes:
+      label: The error message, with private details removed
+      render: text
